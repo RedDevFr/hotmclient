@@ -9,10 +9,20 @@
 
 /**
  * URL de base de l'API
- * En production, utilise VITE_API_URL de l'environnement
- * En développement, utilise localhost:3001
+ * DOIT être défini dans le fichier .env comme VITE_API_URL
+ * Exemple: VITE_API_URL=https://hotmailserver.onrender.com/api
  */
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL;
+
+// Validation : l'URL DOIT être définie
+if (!API_BASE_URL) {
+  throw new Error(
+    '❌ ERREUR: VITE_API_URL non défini!\n' +
+    'Créez un fichier .env à la racine du projet avec:\n' +
+    'VITE_API_URL=https://hotmailserver.onrender.com/api\n' +
+    'Puis redémarrez le serveur (npm run dev)'
+  );
+}
 
 /**
  * Timeout pour les requêtes API (en millisecondes)
@@ -23,6 +33,12 @@ const API_TIMEOUT = 10000; // 10 secondes
  * Active les logs de debug en développement
  */
 const DEBUG_MODE = import.meta.env.DEV;
+
+// Log de démarrage pour vérifier l'URL
+console.log('🔧 API Configuration:');
+console.log('  URL:', API_BASE_URL);
+console.log('  Mode:', import.meta.env.MODE);
+console.log('  Debug:', DEBUG_MODE);
 
 // ============================================================================
 // TYPES
